@@ -1,0 +1,232 @@
+/* Fly Caucasus V3 : habillage « ciel » posé sur la base commune (style.css + apercu.css, inchangés).
+   Direction : ciel, air, grandes respirations blanches. Jost (titres, géométrique, aérien) + Golos Text (texte), tous deux avec le cyrillique.
+   Palette : bleu d'altitude (#0b2a4a → #1f6fb2), rouge de leur voile / logo (#e3262b) pour l'action, jaune soleil des voiles (#ffc53d), neige. */
+:root{
+  --ink:#0b1b2c;--deep:#0b2a4a;--teal:#1f6fb2;--lagoon:#2f86d6;--mint:#8fd0ff;--mint-soft:#e7f2fc;
+  --sand:#eef5fc;--cream:#fbfdff;--white:#fff;--sun:#ffc53d;--muted:#4a5b6d;--line:rgba(11,27,44,.1);
+  --red:#e3262b;--red-dk:#c11d22;
+  --radius:24px;--radius-sm:14px;--shadow:0 1px 2px rgba(11,27,44,.05),0 18px 40px -20px rgba(11,42,74,.28);
+  --serif:"Jost","Helvetica Neue",Arial,sans-serif;--sans:"Golos Text","Helvetica Neue",Arial,sans-serif;
+}
+.skin-fc{font-size:17px}
+.skin-fc h1,.skin-fc h2,.skin-fc h3,.skin-fc h4{font-stretch:normal;letter-spacing:-.025em}
+.skin-fc h1{font-weight:700;font-size:clamp(2.5rem,6vw,5.2rem);line-height:.98;letter-spacing:-.035em}
+.skin-fc h2{font-weight:600;font-size:clamp(2rem,4vw,3.3rem);line-height:1.02}
+.skin-fc h3{font-weight:600}
+.skin-fc h1 em,.skin-fc h2 em{font-style:normal;font-weight:400;color:var(--lagoon)}
+.skin-fc .hero h1 em,.skin-fc .on-dark h2 em,.skin-fc .cta h2 em{color:var(--sun)}
+.skin-fc .eyebrow{font:600 12.5px/1 var(--sans);letter-spacing:.22em;color:var(--teal)}
+.skin-fc .eyebrow::before{content:"";width:26px;height:1.5px;background:currentColor;opacity:.7}
+.skin-fc .hero .eyebrow,.skin-fc .on-dark .eyebrow,.skin-fc .cta .eyebrow{color:var(--sun)}
+.skin-fc .section{padding:clamp(80px,11vw,150px) 0}
+.skin-fc .section.tight{padding:clamp(40px,6vw,72px) 0}
+.skin-fc .section-head .lead{max-width:44ch}
+.bg-sky{background:linear-gradient(180deg,var(--sand),#f7fbff)}
+.skin-fc .fine{font-size:14px;color:var(--muted);margin-top:28px}
+
+/* boutons : l'action = le rouge de leur voile */
+.skin-fc .btn{font-weight:600;letter-spacing:.01em}
+.skin-fc .btn-wa{background:var(--red);color:#fff;box-shadow:0 10px 24px -12px rgba(227,38,43,.7)}
+.skin-fc .btn-wa:hover{background:var(--red-dk);color:#fff}
+.skin-fc .btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.skin-fc .link-arrow{color:var(--teal)}
+.skin-fc .hero .link-arrow{color:#fff;min-height:50px}
+
+/* en-tête */
+.skin-fc .brand{font:600 1.32rem/1 var(--serif);letter-spacing:-.01em;gap:10px}
+.skin-fc .brand .glider{width:46px;height:25px;flex:none}
+.skin-fc .brand small{letter-spacing:.16em;font-size:10px}
+.skin-fc .site-header.solid{background:rgba(251,253,255,.92)}
+.skin-fc .lang{font:600 13px/1 var(--sans);letter-spacing:.08em;padding:10px 12px;border:1.5px solid currentColor;border-radius:99px;color:inherit;text-decoration:none;opacity:.9}
+.skin-fc .lang:hover{opacity:1;background:rgba(127,127,127,.14)}
+@media (max-width:520px){.skin-fc .brand small{display:none}.skin-fc .brand{font-size:1.15rem}}
+
+/* haut de page : leur propre vidéo, ciel lumineux en haut, lisible en bas */
+.skin-fc .hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;z-index:-2}
+.skin-fc .hero::after{background:linear-gradient(90deg,rgba(6,22,40,.62) 0%,rgba(6,22,40,.3) 42%,rgba(6,22,40,0) 70%),linear-gradient(180deg,rgba(6,22,40,.35) 0%,rgba(6,22,40,0) 22%,rgba(6,22,40,0) 62%,rgba(6,22,40,.55) 100%)}
+@media (max-width:760px){.skin-fc .hero::after{background:linear-gradient(180deg,rgba(6,22,40,.42) 0%,rgba(6,22,40,.05) 26%,rgba(6,22,40,.45) 52%,rgba(6,22,40,.9) 100%)}}
+.skin-fc .hero h1,.skin-fc .hero .lead{text-shadow:0 2px 24px rgba(6,22,40,.45)}
+.skin-fc .hero h1{max-width:15.5ch}
+.skin-fc .hero .lead{max-width:50ch}
+.skin-fc .hero.tall .wrap{padding-bottom:clamp(56px,9vw,110px)}
+.skin-fc .chips li{background:rgba(255,255,255,.14)}
+.skin-fc .chips svg{color:var(--sun)}
+@media (max-width:760px){
+  .skin-fc .hero.tall{min-height:100svh}
+  .skin-fc .hero.tall .wrap{padding-top:110px;padding-bottom:40px}
+  .skin-fc .hero h1{font-size:2.55rem}
+  .skin-fc .hero .lead{font-size:1.04rem;margin-bottom:22px}
+  .skin-fc .hero .chips{margin-top:18px;gap:8px}
+  .skin-fc .hero .chips li{padding:7px 11px;font-size:13px}
+}
+
+/* bande de chiffres (emprunt Fly Chamonix) : grande respiration blanche */
+.counters{background:var(--white);border-bottom:1px solid var(--line)}
+.counters ul{list-style:none;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,48px)}
+.counters li{display:flex;flex-direction:column;gap:6px;padding:0 clamp(12px,2vw,28px);border-left:1px solid var(--line)}
+.counters li:first-child{border-left:0;padding-left:0}
+.counters strong{font:600 clamp(2.2rem,4.4vw,3.6rem)/1 var(--serif);letter-spacing:-.04em;color:var(--deep);font-variant-numeric:lining-nums}
+.counters span{font-size:14px;color:var(--muted);line-height:1.35}
+@media (max-width:760px){.counters ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}.counters li:nth-child(3){border-left:0;padding-left:0}}
+
+/* cartes de vols : prix en tête (emprunt Airtime) + fiche technique (emprunt Fly Chamonix) */
+.skin-fc .flights .card{box-shadow:none;border:1px solid var(--line);border-radius:var(--radius)}
+.skin-fc .flights .card:hover{box-shadow:var(--shadow)}
+.skin-fc .card .media{aspect-ratio:4/5}
+.skin-fc .badge{background:rgba(255,255,255,.95);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ctop h3{font-size:1.45rem}
+.ctop .price{text-align:right;font-size:1.6rem;color:var(--deep)}
+.ctop .price small{font-size:11.5px}
+.skin-fc .price{font-family:var(--serif);font-weight:600}
+.specs{display:block!important;margin:14px 0 0!important;padding:0!important;border-top:1px solid var(--line)}
+.specs li{display:flex!important;align-items:center!important;gap:10px!important;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink)}
+.specs li span{display:flex;justify-content:space-between;gap:10px;flex:1;min-width:0}
+.specs li span b{font:600 10.5px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex:none}
+.specs li span{text-align:right}
+.specs svg{width:16px!important;height:16px!important;color:var(--lagoon);flex:none}
+@media (max-width:640px){.skin-fc .card .media{aspect-ratio:4/3}}
+.skin-fc .card .desc{font-size:15px}
+.skin-fc .card .foot .link-arrow{font-size:14.5px}
+.skin-fc .card .foot .btn{min-height:42px}
+
+/* hiver : tampon */
+.skin-fc .split-media img{aspect-ratio:5/4;border-radius:var(--radius)}
+.skin-fc .split-media .stamp strong{color:var(--red)}
+
+/* film + bande de photos (leurs images) */
+.film{margin:0;position:relative}
+.film-btn,.film iframe{display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:calc(var(--radius) + 6px);overflow:hidden;background:var(--deep);cursor:pointer;position:relative}
+.film-btn img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.film-btn:hover img{transform:scale(1.03)}
+.film-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,40,0) 50%,rgba(6,22,40,.45))}
+.film .play{position:absolute;left:50%;top:50%;z-index:1;width:clamp(72px,9vw,104px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--red);box-shadow:0 18px 40px -12px rgba(0,0,0,.5);transition:transform .25s}
+.film-btn:hover .play{transform:translate(-50%,-50%) scale(1.06)}
+.film .play svg{width:38%;height:38%;margin-left:6%}
+.film figcaption{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:var(--muted)}
+.film figcaption svg{width:20px;height:20px;color:var(--red)}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:clamp(18px,2.4vw,28px)}
+.strip figure{margin:0;border-radius:var(--radius-sm);overflow:hidden;aspect-ratio:3/4;background:var(--sand)}
+.strip img{width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--gut)*-1);padding-right:var(--gut)}.strip figure{flex:0 0 62%;scroll-snap-align:start}}
+
+/* lieux : Gudauri et Tbilissi en grand (leurs images), les autres en liste numérotée */
+.spots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+.spot{display:flex;flex-direction:column;border-radius:var(--radius);border:1px solid var(--line);background:var(--cream);color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .25s,box-shadow .25s}
+a.spot:hover{transform:translateY(-4px);box-shadow:var(--shadow);color:var(--ink)}
+.spot.big{grid-column:span 2}
+.sp-media{aspect-ratio:16/9;overflow:hidden}
+.sp-media img{width:100%;height:100%;object-fit:cover}
+.sp-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.sp-n{font:600 13px/1 var(--serif);color:var(--lagoon);letter-spacing:.08em}
+.spot h3{margin:4px 0 2px;font-size:1.35rem}
+.spot p{margin:0;font-size:14.5px;color:var(--muted)}
+.spot .sp-f{margin-top:auto;padding-top:12px;font-size:13.5px;color:var(--teal);font-weight:500}
+.spot .sp-f b{color:var(--red)}
+@media (max-width:980px){.spots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.spots{grid-template-columns:1fr}.spot.big{grid-column:auto}}
+
+/* listes de prix (tour, école) */
+.rows{list-style:none;margin:6px 0 26px;padding:0;border-top:1px solid var(--line)}
+.rows li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.rows li span:last-child{font:600 1.05rem var(--serif);white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps{list-style:none;margin:6px 0 24px;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:14px;align-items:baseline;font-size:15.5px}
+.steps b{font:600 .95rem var(--serif);color:var(--lagoon);min-width:24px}
+
+/* sécurité (référence G-Force : « Safety first ») */
+.safety{background:radial-gradient(120% 80% at 85% 0%,#174a7c 0%,var(--deep) 55%)}
+.incl.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.incl.four li{background:rgba(6,22,40,.45);backdrop-filter:blur(4px)}
+.incl.four svg{color:var(--sun)}
+@media (max-width:980px){.incl.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.incl.four{grid-template-columns:1fr}}
+.how{margin-top:clamp(48px,6vw,80px)}
+.safety .path li{background:rgba(255,255,255,.06);box-shadow:none;border:1px solid rgba(255,255,255,.14)}
+.safety .path li::before{color:var(--sun)}
+.safety .path p{color:rgba(255,255,255,.82);font-size:15.5px;margin:0}
+.wear{margin:24px 0 0;color:rgba(255,255,255,.72);font-size:15px;max-width:70ch}
+
+/* questions */
+.skin-fc .faq summary{font-family:var(--serif);font-weight:600;font-size:1.15rem}
+
+/* appel final (« Ready to take flight? » de G-Force) */
+.skin-fc .cta::after{background:linear-gradient(100deg,rgba(6,22,40,.88) 0%,rgba(6,22,40,.6) 55%,rgba(6,22,40,.25))}
+.skin-fc .cta h2{font-size:clamp(2.3rem,5vw,4rem)}
+.channels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.ch{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s}
+.ch:hover{background:rgba(255,255,255,.22);color:#fff}
+.ch svg{width:26px;height:26px;flex:none}
+.ch span{display:flex;flex-direction:column;font-size:13px;line-height:1.3;opacity:.9}
+.ch b{font:600 15px/1.2 var(--sans);opacity:1}
+.ch:first-child{background:var(--red);border-color:var(--red)}
+@media (max-width:980px){.channels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.channels{grid-template-columns:1fr}}
+.box .channels{grid-template-columns:1fr;margin-top:0}
+.box .ch{background:var(--white);border-color:var(--line);color:var(--ink)}
+.box .ch:first-child{background:var(--red);color:#fff}
+.box .ch:hover{background:var(--mint-soft);color:var(--ink)}
+.box .ch:first-child:hover{background:var(--red-dk);color:#fff}
+.offices{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.offices li{display:flex;gap:12px;font-size:15px;color:var(--muted)}
+.offices svg{width:20px;height:20px;flex:none;color:var(--lagoon);margin-top:3px}
+.offices b{color:var(--ink)}
+@media (max-width:760px){.offices{grid-template-columns:1fr}}
+
+/* page Gudauri (gabarit produit) */
+.offer{padding:0;overflow:hidden;margin-bottom:30px;scroll-margin-top:100px}
+.offer>*:not(.offer-media){margin-left:28px;margin-right:28px}
+.offer>.btn-row{margin-bottom:28px}
+.offer-media{position:relative;margin:0 0 22px!important;aspect-ratio:16/9;overflow:hidden}
+.offer-media img{width:100%;height:100%;object-fit:cover;border-radius:0!important}
+.offer .offer-top .price{color:var(--deep)}
+.offer .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.offer .inc{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+@media (max-width:560px){.offer>*:not(.offer-media){margin-left:20px;margin-right:20px}.offer .facts{grid-template-columns:1fr 1fr}}
+.seasons.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.seasons.three{grid-template-columns:1fr}}
+.book-card .eyebrow{color:var(--sun)}
+.book-card h2{font-size:1.5rem}
+.book-card .rows{border-color:rgba(255,255,255,.14);margin:16px 0 20px}
+.book-card .rows li{border-color:rgba(255,255,255,.14);font-size:15px}
+.book-card .rows a{color:#fff;text-decoration:none}
+.book-card .rows a:hover{text-decoration:underline}
+
+/* prix */
+.skin-fc .ptable thead th{background:var(--deep)}
+.skin-fc .ptable td:last-child .btn{float:right}
+@media (max-width:700px){.skin-fc .ptable td:last-child .btn{float:none;margin-top:8px}}
+
+/* pied de page, jauge (altimètre), barre collante */
+.skin-fc .site-footer{background:#071a2e}
+.skin-fc .site-footer h3,.skin-fc .contact-list svg{color:var(--mint)}
+.skin-fc .gauge{color:var(--teal)}
+.skin-fc .gauge .fill{background:linear-gradient(var(--lagoon),var(--red))}
+.skin-fc .gauge svg{width:20px;height:20px}
+.skin-fc .sticky-book{background:var(--deep)}
+
+/* preview-bar : dans le flux à toutes les largeurs (surcharge apercu.css) */
+.preview-bar{position:static!important;left:auto!important;bottom:auto!important;border-radius:0!important;max-width:none!important;text-align:center;padding:8px 14px!important}
+
+/* 🔴3 RU cards: button and price fix */
+html[lang="ru"] .skin-fc .card .foot{flex-wrap:wrap}
+html[lang="ru"] .skin-fc .card .foot .btn{flex:1 1 100%;justify-content:center}
+.skin-fc .card .price small{white-space:nowrap}
+
+/* 🔴4 prices tables */
+.skin-fc .ptable thead th{background:transparent;color:var(--muted);border-bottom:2px solid var(--line)}
+.skin-fc .ptable thead th:not(:first-child){text-align:right}
+@media (max-width:700px){.skin-fc .ptable td[data-l="Price"]::before,.skin-fc .ptable td[data-l="Цена"]::before{content:none}}
+
+/* 🔴7 gudauri.html eyebrows */
+.skin-fc .prose .eyebrow{display:flex;margin:56px 0 0}
+.skin-fc .prose .eyebrow + h2{margin-top:10px}
+
+/* 🔴8 title breaks */
+.skin-fc h1,.skin-fc h2,.skin-fc h3{text-wrap:balance}
+
+.strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+.strip figure{aspect-ratio:16/10}
+@media (max-width:900px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.strip{display:flex}}
