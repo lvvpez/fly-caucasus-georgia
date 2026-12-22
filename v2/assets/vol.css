@@ -134,7 +134,7 @@ img.av{transform:translateY(70px) scale(.94)}
 @media (max-width:640px){
  .titre{padding-top:86px}.titre p,[lang=ru] .titre p{font-size:16px;line-height:1.450;margin:16px 0 20px}
  .titre .btn{width:auto;min-width:min(100%,300px)}
- [lang=ru] .aile{top:max(49svh,412px)}
+ [lang=ru] .aile{width:min(70vw,33svh);top:max(49svh,412px)}
  .mots{padding-right:0}.dit.mots{top:31%;font-size:min(27px,6.800vw);line-height:1.240}[lang=ru] .dit.mots{font-size:min(26px,6.300vw)}
  .film-btn,.film iframe{height:62svh}.film-btn .play{bottom:26px}
  .fl-v .v:nth-child(2){object-position:88% 50%}
