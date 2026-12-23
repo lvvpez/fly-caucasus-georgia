@@ -108,6 +108,7 @@ main{padding-bottom:20.600vw}
 
 /* bouton rond quand aucun autre bouton n'est à l'écran */
 .fab{position:fixed;z-index:8;right:20px;bottom:20px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#0c2541;box-shadow:0 10px 30px rgba(16,47,82,.35);opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .3s,transform .3s;visibility:hidden}
+@media(max-width:760px){.fab{display:none!important}}
 .fab.vu{opacity:1;transform:none;pointer-events:auto;visibility:visible}.fab svg{width:30px;height:30px}
 
 /* arrivées */
